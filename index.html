@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- ✅ MÉTADONNÉES SEO OPTIMISÉES POUR LIGHTHOUSE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titre court et percutant -->
+    <title>Application Gestion des stocks - JavaScript + Bootstrap 5.3</title>
+
+    <!-- Description détaillée et naturelle -->
+    <meta name="description" content="Apprenez à construire une application complète de gestion de stock avec JavaScript et Bootstrap 5.3. Suivez le guide étape par étape, créez, exportez et administrez vos produits facilement.">
+
+    <!-- Mots-clés pertinents -->
+    <meta name="keywords" content="gestion de stock, JavaScript, Bootstrap 5.3, application web, tutoriel, localStorage, CRUD, export CSV, export JSON, admin utilisateur">
+
+<!-- Auteur du document -->
+<meta name="author" content="Jean-Claude Lugo">
+
+<!-- Langue principale -->
+<meta name="language" content="fr">
+
+<!-- Thème de couleur (barre navigateur mobile) -->
+<meta name="theme-color" content="#667eea">
+
+<!-- Indexation SEO Google -->
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+
+<!-- Canonical URL (évite le contenu dupliqué) -->
+<link rel="canonical" href="https://votre-domaine-ou-github.io/gestion-stock/">
+
+<!-- Open Graph (Facebook, LinkedIn, etc.) -->
+<meta property="og:title" content="Application Gestion de Stock - Tutoriel Complet JavaScript">
+<meta property="og:description" content="Découvrez comment créer une application de gestion de stock avec JavaScript, Bootstrap et localStorage. Interface moderne et fonctionnalités administrateur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://votre-domaine-ou-github.io/gestion-stock/">
+<meta property="og:image" content="https://votre-domaine-ou-github.io/gestion-stock/assets/preview.png">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tutoriel complet : Application Gestion de Stock">
+<meta name="twitter:description" content="Apprenez à développer une application de gestion de stock moderne en JavaScript et Bootstrap 5.3.">
+<meta name="twitter:image" content="https://votre-domaine-ou-github.io/gestion-stock/assets/preview.png">
+
+<!-- Favicon et icônes -->
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="1024x1024" href="images/favicon-512.png">
+<link rel="manifest" href="site.webmanifest">
+
+
+<!-- Accessibilité et performances -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="referrer" content="origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 1400px;
+        }
+        h1 {
+            color: #667eea;
+            border-bottom: 4px solid #764ba2;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .step-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .step-number {
+            display: inline-block;
+            background: white;
+            color: #667eea;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .code-section {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .code-section pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .checkpoint {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .variable-card {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            display: block;
+            padding: 3px 0;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛒 Guide pas à pas - Application gestion des stocks</h1>
+        <p class="lead">Système complet de gestion de produits avec authentification et administration</p>
+        <p><strong>Objectif :</strong> Construire une application JavaScript complète de gestion de stock</p>
+        <p><strong>Durée estimée :</strong> 8-10 heures | <strong>Niveau :</strong> Intermédiaire à avancé</p>
+
+        <div class="toc">
+            <h3>📑 Plan de construction - Code JavaScript (13 Étapes)</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="#step1">Étape 1 : Variables globales</a>
+                    <a href="#step2">Étape 2 : Sauvegarde localStorage</a>
+                    <a href="#step3">Étape 3 : Chargement données</a>
+                    <a href="#step4">Étape 4 : Initialisation application</a>
+                    <a href="#step5">Étape 5 : Système de connexion</a>
+                    <a href="#step6">Étape 6 : Déconnexion</a>
+                    <a href="#step7">Étape 7 : Navigation pages</a>
+                </div>
+                <div class="col-md-6">
+                    <a href="#step8">Étape 8 : Dashboard produits</a>
+                    <a href="#step9">Étape 9 : CRUD Produits</a>
+                    <a href="#step10">Étape 10 : Recherche temps réel</a>
+                    <a href="#step11">Étape 11 : Export CSV</a>
+                    <a href="#step12">Étape 12 : Administration utilisateurs</a>
+                    <a href="#step13">Étape 13 : Import/Export JSON</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>📝 Avant de commencer :</strong>
+            <ul class="mb-0">
+                <li>Créer un fichier <code>script.js</code></li>
+                <li>Avoir Bootstrap 5.3.0 intégré dans votre HTML</li>
+                <li>Comprendre les concepts : localStorage, JSON, événements DOM</li>
+                <li>Tester chaque étape dans la console (F12)</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 1 -->
+        <div class="step-header" id="step1">
+            <span class="step-number">1</span>
+            <span>Déclaration des variables globales</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer les variables qui stockeront les données de l'application et les modales Bootstrap.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 1.1 : Variable de stockage des données</h5>
+            <pre><code>window.appData = null;</code></pre>
+            <div class="variable-card">
+                <strong>window.appData :</strong> Contiendra tous les produits, utilisateurs et l'utilisateur connecté
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 1.2 : Variables pour les modales Bootstrap</h5>
+            <pre><code>let productModal, userModal;</code></pre>
+            <div class="variable-card">
+                <strong>productModal :</strong> Instance de la modale pour ajouter/modifier un produit<br>
+                <strong>userModal :</strong> Instance de la modale pour créer un utilisateur
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 1</h5>
+            <ul class="mb-0">
+                <li>Variables déclarées en haut du fichier</li>
+                <li>Pas d'erreur dans la console</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div class="step-header" id="step2">
+            <span class="step-number">2</span>
+            <span>Fonction de sauvegarde (localStorage)</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer une fonction pour sauvegarder toutes les données dans le navigateur.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 2.1 : Fonction saveAppData()</h5>
+            <pre><code>function saveAppData() {
+    localStorage.setItem("appData", JSON.stringify(window.appData));
+    console.log("Données sauvegardées :", window.appData);
+}</code></pre>
+            
+            <div class="warning-box">
+                <strong>⚠️ Concepts clés :</strong>
+                <ul class="mb-0">
+                    <li><code>localStorage.setItem()</code> : Sauvegarde dans le navigateur</li>
+                    <li><code>JSON.stringify()</code> : Convertit objet JavaScript → texte JSON</li>
+                    <li>Les données persistent même après fermeture du navigateur</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 2</h5>
+            <ul class="mb-0">
+                <li>Fonction créée sans erreur</li>
+                <li>Console affiche les données lors de l'appel</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div class="step-header" id="step3">
+            <span class="step-number">3</span>
+            <span>Fonction de chargement des données</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.1 : Fonction loadAppData() complète</h5>
+            <pre><code>function loadAppData() {
+    const d = localStorage.getItem("appData");
+    
+    if (d) {
+        try {
+            window.appData = JSON.parse(d);
+            
+            if (!window.appData.users || !Array.isArray(window.appData.users)) {
+                console.log("Données corrompues, réinitialisation");
+                throw new Error("Invalid data");
+            }
+        } catch (e) {
+            console.log("Erreur de parsing, réinitialisation");
+            window.appData = null;
+        }
+    }
+    
+    if (!window.appData) {
+        console.log("Création des données initiales");
+        window.appData = {
+            products: [],
+            users: [
+                {username: "admin", password: "admin123", role: "admin", status: "Actif"},
+                {username: "user", password: "user123", role: "user", status: "Actif"}
+            ],
+            currentUser: null
+        };
+        saveAppData();
+    }
+    
+    console.log("Données chargées:", window.appData);
+}</code></pre>
+
+            <div class="info-box">
+                <strong>🔄 Logique de la fonction :</strong>
+                <ol class="mb-0">
+                    <li>Récupère les données du localStorage</li>
+                    <li>Tente de les convertir en objet JavaScript (JSON.parse)</li>
+                    <li>Vérifie que les données sont valides</li>
+                    <li>Si invalide ou absent → crée des données par défaut</li>
+                    <li>Sauvegarde immédiatement</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>📌 Données par défaut :</strong>
+            <ul class="mb-0">
+                <li><strong>admin / admin123</strong> : Administrateur</li>
+                <li><strong>user / user123</strong> : Utilisateur standard</li>
+                <li>Tableau produits vide au départ</li>
+            </ul>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 3</h5>
+            <ul class="mb-0">
+                <li>Fonction créée avec gestion d'erreurs (try/catch)</li>
+                <li>Console affiche "Données chargées:" avec l'objet</li>
+                <li>2 utilisateurs créés par défaut</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 4 -->
+        <div class="step-header" id="step4">
+            <span class="step-number">4</span>
+            <span>Initialisation de l'application (DOMContentLoaded)</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.1 : Structure de base</h5>
+            <pre><code>document.addEventListener("DOMContentLoaded", function() {
+    console.log("Page chargée");
+    loadAppData();
+    console.log("Données après chargement:", window.appData);
+    
+    productModal = new bootstrap.Modal(document.getElementById("productModal"));
+    userModal = new bootstrap.Modal(document.getElementById("userModal"));
+    
+    // Suite à l'étape suivante...
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.2 : Toggle mot de passe (afficher/masquer)</h5>
+            <p>Ajouter DANS le bloc DOMContentLoaded :</p>
+            <pre><code>    const togglePassword = document.getElementById("togglePassword");
+    const passwordField = document.getElementById("password");
+    const togglePasswordIcon = document.getElementById("togglePasswordIcon");
+    
+    togglePassword.addEventListener("click", function() {
+        const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+        passwordField.setAttribute("type", type);
+        
+        if (type === "password") {
+            togglePasswordIcon.classList.remove("fa-eye-slash");
+            togglePasswordIcon.classList.add("fa-eye");
+        } else {
+            togglePasswordIcon.classList.remove("fa-eye");
+            togglePasswordIcon.classList.add("fa-eye-slash");
+        }
+    });</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.3 : Vérification utilisateur connecté</h5>
+            <pre><code>    if (window.appData.currentUser) {
+        console.log("Utilisateur déjà connecté:", window.appData.currentUser);
+        showMainApp();
+    } else {
+        console.log("Aucun utilisateur connecté");
+        showLoginPage();
+    }</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.4 : Gestion des événements (tous les boutons)</h5>
+            <pre><code>    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        console.log("Form submit intercepté");
+        handleLogin(e);
+    });
+    
+    document.getElementById("logoutBtn").addEventListener("click", handleLogout);
+    
+    document.getElementById("addProductBtn").addEventListener("click", function() {
+        document.getElementById("productForm").reset();
+        document.getElementById("productId").value = "";
+        productModal.show();
+    });
+    
+    document.getElementById("saveProductBtn").addEventListener("click", saveProduct);
+    document.getElementById("exportBtn").addEventListener("click", exportToCSV);
+    document.getElementById("adminBtn").addEventListener("click", showAdminPage);
+    document.getElementById("backToDashboard").addEventListener("click", showDashboard);
+    
+    document.getElementById("addUserBtn").addEventListener("click", function() {
+        document.getElementById("userForm").reset();
+        userModal.show();
+    });
+    
+    document.getElementById("saveUserBtn").addEventListener("click", saveUser);
+    document.getElementById("exportJSONBtn").addEventListener("click", exportJSON);
+    
+    document.getElementById("importJSONBtn").addEventListener("click", function() {
+        document.getElementById("importFile").click();
+    });
+    
+    document.getElementById("importFile").addEventListener("change", importJSON);</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 4</h5>
+            <ul class="mb-0">
+                <li>Page se charge sans erreur</li>
+                <li>Console affiche "Page chargée"</li>
+                <li>Modales Bootstrap initialisées</li>
+                <li>Page de connexion visible au démarrage</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 5 -->
+        <div class="step-header" id="step5">
+            <span class="step-number">5</span>
+            <span>Système de connexion (handleLogin)</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 5.1 : Fonction handleLogin(e)</h5>
+            <pre><code>function handleLogin(e) {
+    e.preventDefault();
+    console.log("handleLogin appelé");
+    
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+    
+    console.log("Tentative de connexion:", u, p);
+    console.log("Users disponibles:", window.appData.users);
+    
+    const usr = window.appData.users.find(
+        x => x.username === u && x.password === p && x.status === "Actif"
+    );
+    
+    console.log("Utilisateur trouvé:", usr);
+    
+    if (usr) {
+        window.appData.currentUser = {username: usr.username, role: usr.role};
+        saveAppData();
+        console.log("Connexion réussie pour:", usr.username);
+        showMainApp();
+        showAlert("Connexion réussie", "success", true);
+    } else {
+        console.log("Échec de connexion");
+        showAlert("Identifiants incorrects ou utilisateur inactif", "danger", true);
+    }
+}</code></pre>
+
+            <div class="warning-box">
+                <strong>🔐 Sécurité :</strong>
+                <ul class="mb-0">
+                    <li><code>e.preventDefault()</code> : Empêche rechargement de page</li>
+                    <li><code>.find()</code> : Recherche utilisateur exact</li>
+                    <li>Vérification status "Actif" obligatoire</li>
+                    <li>Stockage uniquement username + role (pas le mot de passe)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 5</h5>
+            <ul class="mb-0">
+                <li>Tester : admin / admin123 → connexion réussie</li>
+                <li>Tester : mauvais mot de passe → message d'erreur</li>
+                <li>Console affiche chaque étape</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 6 -->
+        <div class="step-header" id="step6">
+            <span class="step-number">6</span>
+            <span>Déconnexion (handleLogout)</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.1 : Fonction handleLogout()</h5>
+            <pre><code>function handleLogout() {
+    window.appData.currentUser = null;
+    saveAppData();
+    
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    
+    showLoginPage();
+    showAlert("Déconnexion réussie", "info", true);
+}</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 6</h5>
+            <ul class="mb-0">
+                <li>Clic sur Déconnexion → retour page login</li>
+                <li>Champs username/password vidés</li>
+                <li>Alert de confirmation affichée</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 7 -->
+        <div class="step-header" id="step7">
+            <span class="step-number">7</span>
+            <span>Navigation entre les pages</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.1 : showLoginPage()</h5>
+            <pre><code>function showLoginPage() {
+    document.getElementById("loginPage").classList.remove("hidden");
+    document.getElementById("mainApp").classList.add("hidden");
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.2 : showMainApp()</h5>
+            <pre><code>function showMainApp() {
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("mainApp").classList.remove("hidden");
+    
+    document.getElementById("currentUser").textContent = window.appData.currentUser.username;
+    
+    document.getElementById("adminBtn").style.display = 
+        window.appData.currentUser.role === "admin" ? "inline-block" : "none";
+    
+    showDashboard();
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.3 : showDashboard()</h5>
+            <pre><code>function showDashboard() {
+    document.getElementById("dashboardPage").classList.remove("hidden");
+    document.getElementById("adminPage").classList.add("hidden");
+    updateDashboard();
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.4 : showAdminPage()</h5>
+            <pre><code>function showAdminPage() {
+    if (window.appData.currentUser.role !== "admin") {
+        showAlert("Accès refusé - Droits administrateur requis", "danger", true);
+        return;
+    }
+    
+    document.getElementById("dashboardPage").classList.add("hidden");
+    document.getElementById("adminPage").classList.remove("hidden");
+    loadAdminData();
+}</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 7</h5>
+            <ul class="mb-0">
+                <li>Connexion → affiche mainApp avec nom utilisateur</li>
+                <li>Admin voit bouton "Admin", user ne le voit pas</li>
+                <li>Clic Admin → page administration (si autorisé)</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 8 -->
+        <div class="step-header" id="step8">
+            <span class="step-number">8</span>
+            <span>Dashboard et affichage des produits</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 8.1 : Objet des couleurs de catégories</h5>
+            <pre><code>const categoryColors = {
+    "Électronique": "bg-primary",
+    "Alimentaire": "bg-success",
+    "Vêtements": "bg-warning text-dark",
+    "Meubles": "bg-info text-dark",
+    "Autre": "bg-secondary"
+};</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 8.2 : Fonction updateDashboard()</h5>
+            <pre><code>function updateDashboard() {
+    const prods = window.appData.products;
+    
+    document.getElementById("totalProducts").textContent = prods.length;
+    
+    document.getElementById("totalQuantity").textContent = 
+        prods.reduce((a, p) => a + p.quantity, 0);
+    
+    const lowStockProducts = prods.filter(p => p.quantity <= 5);
+    document.getElementById("lowStock").textContent = lowStockProducts.length;
+    
+    if (lowStockProducts.length > 0) {
+        const productNames = lowStockProducts.map(p => `"${p.name}" (${p.quantity})`).join(", ");
+        showAlert(`⚠️ Stock bas détecté pour ${lowStockProducts.length} produit(s): ${productNames}`, "warning", true);
+    }
+    
+    const tbody = document.getElementById("productsTable");
+    
+    if (prods.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='7' class='text-center text-muted'>Aucun produit</td></tr>";
+        return;
+    }
+    
+    tbody.innerHTML = prods.map(p => 
+        "<tr>" +
+            "<td>" + p.id + "</td>" +
+            "<td>" + p.name + "</td>" +
+            "<td><span class='badge badge-stock " + (p.quantity <= 5 ? "bg-danger" : "bg-success") + "'>" + p.quantity + "</span></td>" +
+            "<td>" + p.price.toFixed(2) + " €</td>" +
+            "<td><span class='badge " + (categoryColors[p.category] || "bg-light text-dark") + "'>" + p.category + "</span></td>" +
+            "<td><span class='badge " + (p.quantity <= 5 ? "bg-warning text-dark" : "bg-success") + "'>" + (p.quantity <= 5 ? "Stock Bas" : "En Stock") + "</span></td>" +
+            "<td>" +
+                "<button class='btn btn-sm btn-primary me-1' onclick='editProduct(" + p.id + ")'><i class='fas fa-edit'></i></button>" +
+                "<button class='btn btn-sm btn-danger' onclick='deleteProduct(" + p.id + ")'><i class='fas fa-trash'></i></button>" +
+            "</td>" +
+        "</tr>"
+    ).join("");
+}</code></pre>
+
+            <div class="info-box">
+                <strong>📊 Statistiques calculées :</strong>
+                <ul class="mb-0">
+                    <li>Nombre total de produits</li>
+                    <li>Quantité totale (somme avec reduce)</li>
+                    <li>Produits en stock bas (quantité ≤ 5)</li>
+                    <li>Alert groupée si stock bas détecté</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 8</h5>
+            <ul class="mb-0">
+                <li>Dashboard affiche statistiques (0 au départ)</li>
+                <li>Tableau vide affiche "Aucun produit"</li>
+                <li>Couleurs badges configurées</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 9 -->
+        <div class="step-header" id="step9">
+            <span class="step-number">9</span>
+            <span>CRUD Produits (Créer, Modifier, Supprimer)</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 9.1 : saveProduct() - Enregistrer</h5>
+            <pre><code>function saveProduct() {
+    const id = document.getElementById("productId").value;
+    const name = document.getElementById("productName").value;
+    const q = parseInt(document.getElementById("productQuantity").value);
+    const price = parseFloat(document.getElementById("productPrice").value);
+    const cat = document.getElementById("productCategory").value;
+    
+    if (!name || isNaN(q) || isNaN(price)) {
+        showAlert("Champs invalides", "danger", true);
+        return;
+    }
+    
+    if (id) {
+        const i = window.appData.products.findIndex(p => p.id == id);
+        window.appData.products[i] = {
+            id: parseInt(id),
+            name: name,
+            quantity: q,
+            price: price,
+            category: cat
+        };
+    } else {
+        const nid = window.appData.products.length
+            ? Math.max(...window.appData.products.map(p => p.id)) + 1
+            : 1;
+        
+        window.appData.products.push({
+            id: nid,
+            name: name,
+            quantity: q,
+            price: price,
+            category: cat
+        });
+    }
+    
+    saveAppData();
+    productModal.hide();
+    updateDashboard();
+    showAlert("Produit enregistré", "success", true);
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 9.2 : editProduct(id) - Modifier</h5>
+            <pre><code>function editProduct(id) {
+    const p = window.appData.products.find(p => p.id == id);
+    
+    document.getElementById("productId").value = p.id;
+    document.getElementById("productName").value = p.name;
+    document.getElementById("productQuantity").value = p.quantity;
+    document.getElementById("productPrice").value = p.price;
+    document.getElementById("productCategory").value = p.category;
+    
+    productModal.show();
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 9.3 : deleteProduct(id) - Supprimer</h5>
+            <pre><code>function deleteProduct(id) {
+    const product = window.appData.products.find(p => p.id == id);
+    const confirmDelete = confirm(`Voulez-vous vraiment supprimer le produit "${product.name}" ?`);
+    
+    if (!confirmDelete) {
+        showAlert("Suppression annulée", "warning", true);
+        return;
+    }
+    
+    window.appData.products = window.appData.products.filter(p => p.id != id);
+    saveAppData();
+    updateDashboard();
+    showAlert(`Produit "${product.name}" supprimé`, "info", true);
+}</code></pre>
+
+            <div class="warning-box">
+                <strong>🔄 ID Auto-incrémenté :</strong>
+                <ul class="mb-0">
+                    <li>Si modification : garde l'ID existant</li>
+                    <li>Si ajout : Math.max(...ids) + 1</li>
+                    <li>Si liste vide : commence à 1</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 9</h5>
+            <ul class="mb-0">
+                <li>Ajouter produit → apparaît dans tableau</li>
+                <li>Modifier produit → formulaire pré-rempli</li>
+                <li>Supprimer → confirmation puis disparition</li>
+                <li>Données sauvegardées après chaque action</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 10 -->
+        <div class="step-header" id="step10">
+            <span class="step-number">10</span>
+            <span>Recherche en temps réel</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 10.1 : Écouteur d'événement "input"</h5>
+            <p>PLACER CE CODE AU TOUT DÉBUT du fichier (avant les fonctions) :</p>
+            <pre><code>document.addEventListener("input", function(e) {
+    if (e.target.id === "searchInput") {
+        const term = e.target.value.toLowerCase();
+        const rows = document.querySelectorAll("#productsTable tr");
+        
+        rows.forEach(row => {
+            const name = row.cells[1]?.textContent.toLowerCase();
+            const qty = row.cells[2]?.textContent.toLowerCase();
+            
+            if (name.includes(term) || qty.includes(term)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+});</code></pre>
+
+            <div class="info-box">
+                <strong>🔍 Fonctionnement :</strong>
+                <ul class="mb-0">
+                    <li>Écoute toutes les saisies sur la page</li>
+                    <li>Filtre uniquement champ #searchInput</li>
+                    <li>Recherche dans nom (colonne 1) et quantité (colonne 2)</li>
+                    <li>Cache les lignes non correspondantes</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 10</h5>
+            <ul class="mb-0">
+                <li>Ajouter quelques produits</li>
+                <li>Taper dans barre recherche → filtre instantané</li>
+                <li>Recherche insensible à la casse (majuscules/minuscules)</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 11 -->
+        <div class="step-header" id="step11">
+            <span class="step-number">11</span>
+            <span>Export CSV avec Statistiques</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 11.1 : Fonction exportToCSV() - VERSION COMPLÈTE</h5>
+            <pre><code>function exportToCSV() {
+    if (window.appData.products.length === 0) {
+        showAlert("Aucun produit à exporter", "warning", true);
+        return;
+    }
+    
+    const now = new Date();
+    const dateExport = now.toLocaleDateString("fr-FR") + " " + now.toLocaleTimeString("fr-FR");
+    
+    const nbProduitsDifferents = window.appData.products.length;
+    const nbTotalProduits = window.appData.products.reduce((total, p) => total + p.quantity, 0);
+    const nbStockBas = window.appData.products.filter(p => p.quantity < 5).length;
+    
+    const infoLines = [
+        "Date et heure de l'export;\"'" + dateExport + "\"",
+        "Nombre total de produits différents;" + nbProduitsDifferents,
+        "Nombre total de produits;" + nbTotalProduits,
+        "Nombre de produits avec stock bas;" + nbStockBas,
+        ""
+    ];
+    
+    const headers = ["ID", "Nom", "Quantité", "Prix", "Catégorie", "Statut"];
+    
+    const rows = window.appData.products.map(p => {
+        const statut = p.quantity < 5 ? "Stock Bas" : "En Stock";
+        return [
+            p.id,
+            '"' + p.name + '"',
+            p.quantity,
+            p.price.toFixed(2),
+            '"' + p.category + '"',
+            '"' + statut + '"'
+        ];
+    });
+    
+    const csv = infoLines
+        .concat([headers.join(";")])
+        .concat(rows.map(r => r.join(";")))
+        .join("\n");
+    
+    const blob = new Blob(["\uFEFF" + csv], {type: "text/csv;charset=utf-8;"});
+    const link = document.createElement("a");
+    const ts = now.toLocaleDateString("fr-FR").replace(/\//g, "-") + "_" + 
+               now.toLocaleTimeString("fr-FR").replace(/:/g, "-");
+    
+    link.href = URL.createObjectURL(blob);
+    link.download = "stock_export_" + ts + ".csv";
+    link.click();
+    
+    showAlert("Export CSV réussi", "success", true);
+}</code></pre>
+
+            <div class="warning-box">
+                <strong>📄 Structure du CSV :</strong>
+                <ol class="mb-0">
+                    <li>Statistiques en en-tête (4 lignes)</li>
+                    <li>Ligne vide</li>
+                    <li>Titres colonnes</li>
+                    <li>Données produits</li>
+                    <li>BOM UTF-8 (\uFEFF) pour accents</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 11</h5>
+            <ul class="mb-0">
+                <li>Clic Export CSV → télécharge fichier</li>
+                <li>Nom fichier : stock_export_JJ-MM-AAAA_HH-MM-SS.csv</li>
+                <li>Ouvrable dans Excel avec accents corrects</li>
+                <li>Statistiques affichées en haut</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 12 -->
+        <div class="step-header" id="step12">
+            <span class="step-number">12</span>
+            <span>Administration utilisateurs (Admin)</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 12.1 : loadAdminData() - Affichage</h5>
+            <pre><code>function loadAdminData() {
+    console.log("Chargement des utilisateurs:", window.appData.users);
+    const tbody = document.getElementById("usersTable");
+    
+    if (!window.appData.users || window.appData.users.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' class='text-center text-muted'>Aucun utilisateur</td></tr>";
+        return;
+    }
+    
+    let html = "";
+    for (let i = 0; i < window.appData.users.length; i++) {
+        const u = window.appData.users[i];
+        const roleText = u.role === "admin" ? "Administrateur" : "Utilisateur";
+        const roleBadge = u.role === "admin" ? "bg-danger" : "bg-primary";
+        const statusBadge = u.status === "Actif" ? "bg-success" : "bg-secondary";
+        const toggleBtnClass = u.status === "Actif" ? "btn-warning" : "btn-success";
+        const toggleIcon = u.status === "Actif" ? "fa-ban" : "fa-check";
+        const toggleText = u.status === "Actif" ? "Désactiver" : "Activer";
+        
+        html += "<tr>" +
+            "<td><i class='fas fa-user me-2'></i>" + u.username + "</td>" +
+            "<td><span class='badge " + roleBadge + "'>" + roleText + "</span></td>" +
+            "<td><span class='badge " + statusBadge + "'>" + u.status + "</span></td>" +
+            "<td>" +
+                "<button class='btn btn-sm " + toggleBtnClass + " me-1' onclick='toggleUserStatus(" + i + ")'>" +
+                    "<i class='fas " + toggleIcon + "'></i> " + toggleText +
+                "</button>" +
+                "<button class='btn btn-sm btn-danger' onclick='deleteUser(" + i + ")'>" +
+                    "<i class='fas fa-trash'></i> Supprimer" +
+                "</button>" +
+            "</td>" +
+        "</tr>";
+    }
+    tbody.innerHTML = html;
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 12.2 : toggleUserStatus(i) - Activer/Désactiver</h5>
+            <pre><code>function toggleUserStatus(i) {
+    const user = window.appData.users[i];
+    
+    if (user.username === window.appData.currentUser.username) {
+        showAlert("Vous ne pouvez pas modifier votre propre statut", "warning", true);
+        return;
+    }
+    
+    window.appData.users[i].status = 
+        window.appData.users[i].status === "Actif" ? "Inactif" : "Actif";
+    
+    saveAppData();
+    loadAdminData();
+    showAlert("Statut de l'utilisateur mis à jour", "success", true);
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 12.3 : deleteUser(i) - Supprimer</h5>
+            <pre><code>function deleteUser(i) {
+    const user = window.appData.users[i];
+    
+    if (user.username === window.appData.currentUser.username) {
+        showAlert("Vous ne pouvez pas supprimer votre propre compte", "danger", true);
+        return;
+    }
+    
+    if (confirm("Êtes-vous sûr de vouloir supprimer l'utilisateur \"" + user.username + "\" ?")) {
+        window.appData.users.splice(i, 1);
+        saveAppData();
+        loadAdminData();
+        showAlert("Utilisateur supprimé", "info", true);
+    }
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 12.4 : saveUser() - Créer utilisateur</h5>
+            <pre><code>function saveUser() {
+    const u = document.getElementById("newUsername").value.trim();
+    const p = document.getElementById("newPassword").value;
+    const r = document.getElementById("newRole").value;
+    
+    if (!u || !p) {
+        showAlert("Tous les champs sont obligatoires", "danger", true);
+        return;
+    }
+    
+    if (window.appData.users.find(x => x.username === u)) {
+        showAlert("Ce nom d'utilisateur existe déjà", "warning", true);
+        return;
+    }
+    
+    window.appData.users.push({username: u, password: p, role: r, status: "Actif"});
+    saveAppData();
+    loadAdminData();
+    userModal.hide();
+    document.getElementById("userForm").reset();
+    showAlert("Utilisateur créé avec succès", "success", true);
+}</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 12</h5>
+            <ul class="mb-0">
+                <li>Page Admin affiche liste utilisateurs</li>
+                <li>Activer/Désactiver fonctionne (sauf soi-même)</li>
+                <li>Créer utilisateur → apparaît dans liste</li>
+                <li>Impossible de supprimer son propre compte</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 13 -->
+        <div class="step-header" id="step13">
+            <span class="step-number">13</span>
+            <span>Import/Export JSON + Extras</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 13.1 : exportJSON() - Sauvegarde complète</h5>
+            <pre><code>function exportJSON() {
+    const enrichedData = {
+        ...window.appData,
+        products: window.appData.products.map(p => {
+            let etatStock;
+            if (p.quantity === 0) etatStock = "Rupture";
+            else if (p.quantity <= 5) etatStock = "Critique";
+            else if (p.quantity <= 15) etatStock = "Faible";
+            else if (p.quantity <= 50) etatStock = "Normal";
+            else etatStock = "Excellent";
+            
+            return {
+                ...p,
+                etatStock: etatStock,
+                statut: p.quantity <= 5 ? "Stock Bas" : "En Stock"
+            };
+        })
+    };
+    
+    const dataStr = JSON.stringify(enrichedData, null, 2);
+    const blob = new Blob([dataStr], {type: "application/json;charset=utf-8;"});
+    const link = document.createElement("a");
+    const now = new Date();
+    const ts = now.toLocaleDateString("fr-FR").replace(/\//g, "-") + "_" + 
+               now.toLocaleTimeString("fr-FR").replace(/:/g, "-");
+    
+    link.href = URL.createObjectURL(blob);
+    link.download = "sauvegarde_stock_" + ts + ".json";
+    link.click();
+    showAlert("Export JSON réussi !", "success", true);
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 13.2 : importJSON(event) - Restauration</h5>
+            <pre><code>function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        try {
+            const importedData = JSON.parse(e.target.result);
+            
+            if (importedData.products && importedData.users) {
+                window.appData = importedData;
+                saveAppData();
+                updateDashboard();
+                
+                if (window.appData.currentUser && window.appData.currentUser.role === "admin") {
+                    loadAdminData();
+                }
+                showAlert("Import JSON réussi !", "success", true);
+            } else {
+                showAlert("Fichier JSON invalide", "danger", true);
+            }
+        } catch (err) {
+            showAlert("Erreur lors de la lecture du fichier", "danger", true);
+        }
+    };
+    reader.readAsText(file, "UTF-8");
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 13.3 : Bouton scroll top</h5>
+            <pre><code>const scrollTopBtn = document.getElementById("scrollTopBtn");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 200 && !document.getElementById("dashboardPage").classList.contains("hidden")) {
+        scrollTopBtn.classList.add("show");
+    } else {
+        scrollTopBtn.classList.remove("show");
+    }
+});
+
+scrollTopBtn.addEventListener("click", function() {
+    window.scrollTo({top: 0, behavior: "smooth"});
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 13.4 : Système d'alertes showAlert()</h5>
+            <pre><code>function showAlert(msg, type, play) {
+    const d = document.createElement("div");
+    d.className = "alert alert-" + type + " alert-dismissible fade show alert-custom";
+    
+    const icon = type === "success" ? "check-circle" : 
+                 (type === "danger" ? "times-circle" : "exclamation-triangle");
+    
+    d.innerHTML = "<div class='d-flex align-items-center'>" +
+                    "<i class='fas fa-" + icon + " me-2'></i>" + msg +
+                    "<button class='btn-close' data-bs-dismiss='alert'></button>" +
+                  "</div>";
+    
+    document.getElementById("alertContainer").appendChild(d);
+    
+    if (play) {
+        try {
+            const a = document.getElementById("alertSound");
+            a.currentTime = 0;
+            a.play();
+        } catch (e) {}
+    }
+    
+    setTimeout(function() {
+        d.remove();
+    }, 4000);
+}</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle étape 13</h5>
+            <ul class="mb-0">
+                <li>Export JSON → télécharge sauvegarde_stock_JJ-MM-AAAA_HH-MM-SS.json</li>
+                <li>Import JSON → restaure toutes les données</li>
+                <li>Bouton scroll top apparaît après 200px</li>
+                <li>Alertes s'affichent avec icône et son</li>
+            </ul>
+        </div>
+
+        <!-- VALIDATION FINALE -->
+        <div class="step-header" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <span class="step-number">✓</span>
+            <span>Validation finale et tests complets</span>
+        </div>
+
+        <div class="alert alert-success">
+            <h4>🎉 Félicitations ! Votre application est complète !</h4>
+            <p>Effectuez maintenant cette checklist exhaustive :</p>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th width="70%">Test à effectuer</th>
+                    <th width="30%">Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>AUTHENTIFICATION</strong></td><td></td></tr>
+                <tr><td>1. Connexion avec admin/admin123 → accès autorisé</td><td><input type="checkbox"></td></tr>
+                <tr><td>2. Connexion avec mauvais mot de passe → erreur affichée</td><td><input type="checkbox"></td></tr>
+                <tr><td>3. Déconnexion → retour page login, champs vidés</td><td><input type="checkbox"></td></tr>
+                <tr><td>4. Toggle mot de passe (œil) fonctionne</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>GESTION PRODUITS</strong></td><td></td></tr>
+                <tr><td>5. Ajouter produit → apparaît dans tableau</td><td><input type="checkbox"></td></tr>
+                <tr><td>6. Modifier produit → formulaire pré-rempli, modif OK</td><td><input type="checkbox"></td></tr>
+                <tr><td>7. Supprimer produit → confirmation puis suppression</td><td><input type="checkbox"></td></tr>
+                <tr><td>8. Statistiques dashboard se mettent à jour automatiquement</td><td><input type="checkbox"></td></tr>
+                <tr><td>9. Badge rouge si quantité ≤ 5, vert sinon</td><td><input type="checkbox"></td></tr>
+                <tr><td>10. Alert stock bas si produit ≤ 5</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>RECHERCHE</strong></td><td></td></tr>
+                <tr><td>11. Recherche en temps réel filtre par nom</td><td><input type="checkbox"></td></tr>
+                <tr><td>12. Recherche fonctionne aussi par quantité</td><td><input type="checkbox"></td></tr>
+                <tr><td>13. Recherche insensible à la casse</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>EXPORT/IMPORT</strong></td><td></td></tr>
+                <tr><td>14. Export CSV télécharge fichier avec statistiques</td><td><input type="checkbox"></td></tr>
+                <tr><td>15. CSV ouvrable dans Excel avec accents corrects</td><td><input type="checkbox"></td></tr>
+                <tr><td>16. Export JSON crée sauvegarde complète</td><td><input type="checkbox"></td></tr>
+                <tr><td>17. Import JSON restaure toutes les données</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>ADMINISTRATION (admin uniquement)</strong></td><td></td></tr>
+                <tr><td>18. Bouton Admin visible uniquement pour admin</td><td><input type="checkbox"></td></tr>
+                <tr><td>19. User ne peut pas accéder à la page admin</td><td><input type="checkbox"></td></tr>
+                <tr><td>20. Créer utilisateur → apparaît dans liste</td><td><input type="checkbox"></td></tr>
+                <tr><td>21. Activer/Désactiver utilisateur fonctionne</td><td><input type="checkbox"></td></tr>
+                <tr><td>22. Impossible de modifier/supprimer son propre compte</td><td><input type="checkbox"></td></tr>
+                <tr><td>23. Utilisateur désactivé ne peut plus se connecter</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>PERSISTANCE</strong></td><td></td></tr>
+                <tr><td>24. Données sauvegardées après chaque action</td><td><input type="checkbox"></td></tr>
+                <tr><td>25. Fermer/rouvrir navigateur → données toujours là</td><td><input type="checkbox"></td></tr>
+                <tr><td>26. Utilisateur reste connecté après refresh (F5)</td><td><input type="checkbox"></td></tr>
+                
+                <tr><td><strong>INTERFACE</strong></td><td></td></tr>
+                <tr><td>27. Alertes s'affichent avec icône appropriée</td><td><input type="checkbox"></td></tr>
+                <tr><td>28. Son joué lors des alertes (si autorisé navigateur)</td><td><input type="checkbox"></td></tr>
+                <tr><td>29. Bouton scroll top apparaît après 200px</td><td><input type="checkbox"></td></tr>
+                <tr><td>30. Couleurs catégories affichées correctement</td><td><input type="checkbox"></td></tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <h5>🔍 Déboguer les erreurs courantes</h5>
+            <table class="table table-sm">
+                <tr>
+                    <td><strong>Erreur :</strong> "Cannot read property of null"</td>
+                    <td>→ Élément HTML manquant, vérifier tous les ID</td>
+                </tr>
+                <tr>
+                    <td><strong>Données perdues au refresh</strong></td>
+                    <td>→ Vérifier appel saveAppData() après chaque modification</td>
+                </tr>
+                <tr>
+                    <td><strong>Connexion ne fonctionne pas</strong></td>
+                    <td>→ Vérifier status "Actif" et correspondance exacte username/password</td>
+                </tr>
+                <tr>
+                    <td><strong>Tableau vide ne s'affiche pas</strong></td>
+                    <td>→ Vérifier colspan='7' dans updateDashboard()</td>
+                </tr>
+                <tr>
+                    <td><strong>CSV avec caractères bizarres</strong></td>
+                    <td>→ Vérifier BOM UTF-8 (\uFEFF) au début du CSV</td>
+                </tr>
+                <tr>
+                    <td><strong>Recherche ne filtre pas</strong></td>
+                    <td>→ Vérifier que l'input a bien l'id "searchInput"</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="alert alert-warning">
+            <h5>⚙️ Améliorations possibles (bonus)</h5>
+            <ul>
+                <li>Ajouter pagination si plus de 50 produits</li>
+                <li>Tri des colonnes du tableau (nom, prix, quantité)</li>
+                <li>Graphiques statistiques avec Chart.js</li>
+                <li>Historique des modifications (logs)</li>
+                <li>Export PDF avec jsPDF</li>
+                <li>Validation email pour utilisateurs</li>
+                <li>Hashage des mots de passe (bcrypt.js)</li>
+                <li>Mode sombre (dark mode)</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-5 p-4" style="background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #28a745;">✅ Application terminée !</h3>
+            <p class="lead">Vous avez créé une application complète de gestion avec :</p>
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <h5>🔐 Authentification</h5>
+                    <p>Login sécurisé avec rôles</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>📦 CRUD Complet</h5>
+                    <p>Produits et utilisateurs</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>💾 Persistance</h5>
+                    <p>localStorage + Import/Export</p>
+                </div>
+            </div>
+            <p class="text-muted mt-4">Document créé pour la formation développeur web &amp; web mobile 2025-2026 • Bravo pour votre travail ! 🚀</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>

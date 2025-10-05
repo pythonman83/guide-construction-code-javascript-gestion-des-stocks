@@ -1,0 +1,21 @@
+{
+  "name": "Application Gestion des Stocks",
+  "short_name": "GestionStocks",
+  "description": "Application web complète de gestion de stock avec JavaScript et Bootstrap 5.3.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "icons": [
+    {
+      "src": "images/favicon-32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "images/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
